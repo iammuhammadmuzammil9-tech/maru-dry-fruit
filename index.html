@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maru Dry Fruits - Premium Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#f8f5ef;color:#333}
+header{
+background:#2b1d14;
+color:#fff;
+padding:15px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000
+}
+.logo{font-size:24px;font-weight:700;color:#d4af37}
+nav a{
+color:#fff;
+margin-left:20px;
+text-decoration:none;
+cursor:pointer;
+font-weight:500
+}
+nav a:hover{color:#d4af37}
+section{padding:60px;display:none}
+.active{display:block}
+.hero{
+background:url('some-assorted-nuts-dried-fruits-with-pecan-pistachios-almond-peanut-mini-different-bowls.jpg') center/cover;
+height:500px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:#fff;
+text-align:center
+}
+.hero h1{
+font-size:48px;
+background:rgba(0,0,0,0.6);
+padding:20px;
+border-radius:8px
+}
+.btn{
+background:#d4af37;
+color:#2b1d14;
+padding:10px 20px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-weight:600;
+margin-top:10px
+}
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:25px
+}
+.card{
+background:#fff;
+padding:15px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+text-align:center
+}
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:8px
+}
+.price{color:#d4af37;font-weight:600;margin:8px 0}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{padding:10px;text-align:center}
+th{background:#2b1d14;color:#fff}
+input{padding:8px;width:100%;margin:5px 0}
+.footer{
+background:#2b1d14;
+color:#fff;
+text-align:center;
+padding:20px;
+margin-top:40px
+}
+.qty-btn{
+padding:4px 10px;
+background:#d4af37;
+border:none;
+cursor:pointer;
+margin:0 5px
+}
+.contact-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center
+}
+.float-btn{
+position:fixed;
+right:20px;
+padding:10px 15px;
+border-radius:50px;
+color:#fff;
+font-weight:600;
+text-decoration:none
+}
+.whatsapp{bottom:80px;background:#25D366}
+.call{bottom:20px;background:#d4af37;color:#000}
+@media(max-width:768px){
+.contact-grid{grid-template-columns:1fr}
+.hero h1{font-size:32px}
+}
+.logo-container{
+display:flex;
+align-items:center;
+}
+.logo{
+width:50px;
+height:50px;
+margin-right:10px;
+}
+.footer-links a{
+color:#d4af37;
+margin:0 10px;
+text-decoration:none;
+}
+.footer-links a:hover{
+text-decoration:underline;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo-container">
+<img src="Capture.PNG" class="logo">
+<h1>Maru Dry Fruits</h1>
+</div>
+<nav>
+<a onclick="showSection('home')">Home</a>
+<a onclick="showSection('shop')">Shop</a>
+<a onclick="showSection('cart')">Cart (<span id="cartCount">0</span>)</a>
+<a onclick="showSection('contact')">Contact</a>
+<a onclick="showSection('login')">Login</a>
+</nav>
+</header>
+
+<section id="home" class="active">
+<div class="hero">
+<h1>Premium Natural Dry Fruits</h1>
+<button class="btn" onclick="showSection('shop')">Shop Now</button>
+</div>
+</section>
+
+<section id="shop">
+<h2>Our Premium Collection</h2><br>
+<div class="products" id="productList"></div>
+</section>
+
+<section id="productDetail">
+<div id="detailContainer"></div>
+</section>
+
+<section id="cart">
+<h2>Your Cart</h2>
+<table id="cartTable"></table>
+<h3 id="totalAmount"></h3>
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2><br>
+<div class="contact-grid">
+<div>
+<h3>Maru Dry Fruits Store</h3>
+<p><strong>Address:</strong> Main Shahrah-e-Usman, Sector 11-A Sector 11 A North Karachi, Karachi, 75850</p>
+<p><strong>Phone:</strong> +92 3356108097</p>
+<p><strong>Email:</strong> info@marudryfruits.com</p>
+<br>
+<p>We deliver premium quality dry fruits across India.</p>
+</div>
+<div>
+<iframe 
+src="https://www.google.com/maps?q=Jodhpur,Rajasthan&output=embed"
+width="100%" height="300"
+style="border:0;border-radius:10px"
+allowfullscreen="" loading="lazy">
+</iframe>
+</div>
+</div>
+</section>
+
+<section id="login">
+<h2>Login</h2><br>
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="pass" placeholder="Password">
+<button class="btn" onclick="login()">Login</button>
+<p id="loginMsg"></p>
+</section>
+
+<div class="footer">
+
+<div class="footer-links">
+<strong>Sitemap:</strong><br><br>
+<a onclick="showSection('home')">Home</a>
+<a onclick="showSection('shop')">Shop</a>
+<a onclick="showSection('cart')">Cart</a>
+<a onclick="showSection('contact')">Contact</a>
+<a onclick="showSection('login')">Login</a>
+</div>
+
+<br>
+© 2026 Maru Dry Fruits | Premium Quality Guaranteed
+</div>
+
+<script>
+let products=[
+{id:1,name:"California Almonds",price:800,img:"https://images.unsplash.com/photo-1602948750761-97ea79ee42ec?q=80&w=880&auto=format&fit=crop"},
+{id:2,name:"Mamra Almonds",price:1200,img:"https://plus.unsplash.com/premium_photo-1668442426483-0dad290cba45?q=80&w=687&auto=format&fit=crop"},
+{id:3,name:"Salted Cashews",price:950,img:"https://plus.unsplash.com/premium_photo-1726768985970-dde12087d972?q=80&w=1123&auto=format&fit=crop"},
+{id:4,name:" Walnuts",price:1100,img:"https://images.unsplash.com/photo-1524593656068-fbac72624bb0?q=80&w=1170&auto=format&fit=crop"},
+{id:5,name:"Iranian Pistachio",price:1300,img:"https://plus.unsplash.com/premium_photo-1725634031487-205f3f53a262?q=80&w=691&auto=format&fit=crop"},
+{id:6,name:"Golden Raisins",price:600,img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRj7pV4nZqToa6mRD1BM9KGV0DKvCY4WWsL6A&s"},
+{id:7,name:"Black Raisins",price:550,img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpCkwsbK17Wzsbu7daGkDFDihQHtMJntxY8A&s"},
+{id:8,name:"Kashmiri Walnuts",price:1400,img:"https://www.kashmirica.com/wp-content/uploads/2020/05/Kashmiri-Walnuts.jpg"},
+{id:9,name:"Medjool Dates",price:900,img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTovLI_knIE9UzbJ1R3eCNmD2Z07JqHBrg9Sg&s"},
+{id:10,name:"Pumpkin Seeds",price:500,img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRN2bNGeSm6YjdW42MDdfNd5tT_uOjxfNQ0tg&s"}
+];
+
+let cart=[];
+
+function showSection(id){
+document.querySelectorAll("section").forEach(sec=>sec.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+function loadProducts(){
+let html="";
+products.forEach(p=>{
+html+=`
+<div class="card">
+<img src="${p.img}">
+<h4>${p.name}</h4>
+<p class="price">₹${p.price}/kg</p>
+<button class="btn" onclick="viewProduct(${p.id})">View Product</button>
+</div>`;
+});
+document.getElementById("productList").innerHTML=html;
+}
+loadProducts();
+
+function viewProduct(id){
+let p=products.find(x=>x.id===id);
+document.getElementById("detailContainer").innerHTML=`
+<h2>${p.name}</h2>
+<img src="${p.img}" style="width:300px;border-radius:10px"><br><br>
+<h3>₹${p.price}/kg</h3>
+<label>Quantity:</label>
+<input type="number" id="qty" value="1" min="1">
+<button class="btn" onclick="addToCart(${p.id})">Add to Cart</button>
+`;
+showSection("productDetail");
+}
+
+function addToCart(id){
+let qty=parseInt(document.getElementById("qty").value);
+let p=products.find(x=>x.id===id);
+let exist=cart.find(x=>x.id===id);
+if(exist){exist.qty+=qty}
+else{cart.push({...p,qty:qty})}
+updateCart();
+alert("Product Added to Cart");
+}
+
+function updateCart(){
+document.getElementById("cartCount").innerText=
+cart.reduce((a,b)=>a+b.qty,0);
+let table=`<tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th><th>Action</th></tr>`;
+let total=0;
+cart.forEach(item=>{
+total+=item.price*item.qty;
+table+=`<tr>
+<td>${item.name}</td>
+<td>₹${item.price}</td>
+<td>
+<button class="qty-btn" onclick="changeQty(${item.id},-1)">-</button>
+${item.qty}
+<button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+</td>
+<td>₹${item.price*item.qty}</td>
+<td><button class="btn" onclick="removeItem(${item.id})">Remove</button></td>
+</tr>`;
+});
+document.getElementById("cartTable").innerHTML=table;
+document.getElementById("totalAmount").innerText="Grand Total: ₹"+total;
+}
+
+function changeQty(id,val){
+let item=cart.find(p=>p.id===id);
+item.qty+=val;
+if(item.qty<=0){cart=cart.filter(p=>p.id!==id)}
+updateCart();
+}
+
+function removeItem(id){
+cart=cart.filter(p=>p.id!==id);
+updateCart();
+}
+
+function login(){
+let email=document.getElementById("email").value;
+let pass=document.getElementById("pass").value;
+document.getElementById("loginMsg").innerText=
+(email==="admin@gmail.com"&&pass==="1234")?"Login Successful":"Invalid Credentials";
+}
+</script>
+
+</body>
+</html>
